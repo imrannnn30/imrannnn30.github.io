@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #060606;
+  --color-white: #f2f0eb;
+  --color-dim: rgba(242, 240, 235, 0.35);
+  --color-faint: rgba(242, 240, 235, 0.08);
+  --color-border: rgba(242, 240, 235, 0.07);
+  --color-green: #4dff91;
+  --font-bebas: 'Bebas Neue', sans-serif;
+  --font-dm: 'DM Sans', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-white);
+  font-family: var(--font-dm);
+  overflow-x: hidden;
+  cursor: none;
+}
+a, button, .proj-row, .btn-outline, .soc { cursor: pointer !important; }
+
+/* Sur écran tactile : restore le curseur natif, hide le custom dot,
+   et neutralise les transforms magnétiques (qui dépendent du curseur). */
+@media (hover: none), (pointer: coarse) {
+  body { cursor: auto; }
+  #dot { display: none !important; }
+  .magnetic { transform: none !important; }
+}
+
+/* ── CURSOR ── */
+#dot {
+  position: fixed; width: 8px; height: 8px; background: var(--color-white);
+  border-radius: 50%; pointer-events: none; z-index: 9999;
+  transform: translate(-50%, -50%); mix-blend-mode: difference;
+  transition: opacity 0.15s, width 0.25s cubic-bezier(.16,1,.3,1),
+              height 0.25s cubic-bezier(.16,1,.3,1),
+              background-color 0.25s, border 0.25s;
+}
+#dot.is-magnet {
+  width: 32px; height: 32px;
+  background: transparent;
+  border: 1px solid var(--color-white);
+}
+
+/* Magnetic CTAs — transform set by JS, transition for smooth release */
+.magnetic {
+  transition: transform .4s cubic-bezier(.16,1,.3,1);
+  will-change: transform;
+}
+
+/* ── INTRO ── */
+#intro {
+  position: fixed; inset: 0; z-index: 2000; background: var(--color-bg);
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+#scanlines {
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.18) 2px, rgba(0,0,0,0.18) 4px);
+  pointer-events: none; z-index: 5; animation: scanMove 8s linear infinite; opacity: 0.4;
+}
+@keyframes scanMove { from { background-position: 0 0 } to { background-position: 0 100% } }
+
+#counter {
+  font-family: var(--font-bebas); font-size: clamp(8rem, 22vw, 18rem);
+  color: var(--color-white); position: absolute; z-index: 10;
+  letter-spacing: -0.03em; opacity: 0; transition: opacity 0.15s;
+}
+#glitch-name {
+  font-family: var(--font-bebas); font-size: clamp(5rem, 16vw, 13rem);
+  position: absolute; z-index: 10; color: var(--color-white); opacity: 0;
+  letter-spacing: 0.04em; text-align: center; line-height: 1;
+}
+#glitch-name.active { opacity: 1; animation: glitch 0.06s steps(1) infinite; }
+@keyframes glitch {
+  0%   { clip-path: inset(20% 0 60% 0); transform: translate(-4px, 0) }
+  20%  { clip-path: inset(70% 0 5% 0); transform: translate(4px, 0) }
+  40%  { clip-path: inset(40% 0 40% 0); transform: translate(-2px, 2px) }
+  60%  { clip-path: inset(5% 0 80% 0); transform: translate(3px, -1px) }
+  80%  { clip-path: inset(55% 0 20% 0); transform: translate(-3px, 1px) }
+  100% { clip-path: inset(30% 0 50% 0); transform: translate(2px, 0) }
+}
+#glitch-name .ghost1 {
+  position: absolute; inset: 0; color: rgba(255,80,80,0.7);
+  animation: glitch 0.07s steps(1) infinite reverse; pointer-events: none;
+}
+#glitch-name .ghost2 {
+  position: absolute; inset: 0; color: rgba(80,180,255,0.6);
+  animation: glitch 0.09s steps(1) infinite; pointer-events: none; animation-delay: 0.03s;
+}
+.h-line {
+  position: absolute; left: 0; right: 0; height: 1px;
+  background: rgba(242,240,235,0.15); transform: scaleX(0); transform-origin: left;
+}
+#flash { position: absolute; inset: 0; background: var(--color-white); opacity: 0; z-index: 30; pointer-events: none; }
+#noise-canvas { position: absolute; inset: 0; opacity: 0.06; pointer-events: none; z-index: 4; }
+#intro-sub {
+  position: absolute; bottom: 3rem; left: 50%; transform: translateX(-50%);
+  font-size: 0.6rem; letter-spacing: 0.4em; text-transform: uppercase;
+  color: rgba(242,240,235,0.2); opacity: 0; white-space: nowrap; z-index: 15;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+@keyframes slideUp { to { transform: translateY(0) } }
+@keyframes blink { 0%, 100% { opacity: 1 } 50% { opacity: 0.3 } }
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(0.5) }
+  50% { opacity: 1; transform: scaleY(1) }
+}
+
+/* ── REVEAL ── */
+.rv {
+  opacity: 0;
+  transform: translateY(44px);
+  transition:
+    opacity 1s cubic-bezier(0.16,1,0.3,1),
+    transform 1s cubic-bezier(0.16,1,0.3,1);
+}
+.rv.on { opacity: 1; transform: none; }
+.rv.d1 { transition-delay: 0.1s }
+.rv.d2 { transition-delay: 0.2s }
+.rv.d3 { transition-delay: 0.3s }
+.rv.d4 { transition-delay: 0.4s }
+
+/* Variantes directionnelles — applique .rv-left ou .rv-right en plus de .rv */
+.rv-left { transform: translate(-44px, 22px); }
+.rv-left.on { transform: none; }
+.rv-right { transform: translate(44px, 22px); }
+.rv-right.on { transform: none; }
+
+/* ── SKILL REVEAL ── */
+.sk-rv { opacity: 0; transform: translateX(60px); transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1); }
+.sk-rv.on { opacity: 1; transform: none; }
+@media (max-width: 768px) { .sk-rv { transform: translateY(30px); } }
+
+/* ── SKILLS SCROLLBAR HIDE ── */
+.skills-scroll { scrollbar-width: none; -ms-overflow-style: none; }
+.skills-scroll::-webkit-scrollbar { display: none; }
+
+/* ── HERO NAME LINES ── */
+.hero-name-line {
+  display: block; transform: translateY(110%);
+  animation: slideUp 0.9s cubic-bezier(0.16,1,0.3,1) forwards;
+}
+.hero-name-line:nth-child(1) { animation-delay: 0.1s }
+.hero-name-line:nth-child(2) { animation-delay: 0.2s }
+.hero-name-line:nth-child(3) { animation-delay: 0.3s }

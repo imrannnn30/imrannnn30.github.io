@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 — Imran Nogueira</title>
+    <meta name="description" content="Page not found." />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #060606;
+        --cream: #f2f0eb;
+        --dim: rgba(242, 240, 235, 0.35);
+        --border: rgba(242, 240, 235, 0.07);
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { height: 100%; }
+      body {
+        background: var(--bg);
+        color: var(--cream);
+        font-family: "DM Sans", -apple-system, system-ui, sans-serif;
+        font-weight: 300;
+        overflow: hidden;
+        position: relative;
+      }
+      .dotgrid {
+        position: fixed; inset: 0;
+        background-image: radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px);
+        background-size: 22px 22px;
+        pointer-events: none;
+      }
+      main {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-rows: 1fr auto;
+        min-height: 100vh;
+        padding: 4rem 4rem 2rem;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+      .top {
+        display: flex; flex-direction: column; justify-content: center;
+      }
+      .eyebrow {
+        font-size: 0.65rem;
+        letter-spacing: 0.35em;
+        text-transform: uppercase;
+        color: var(--dim);
+        display: flex; align-items: center; gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+      .eyebrow::before {
+        content: ""; display: block;
+        height: 1px; width: 28px; background: var(--dim);
+      }
+      h1 {
+        font-family: "Bebas Neue", Impact, sans-serif;
+        font-size: clamp(6rem, 22vw, 18rem);
+        line-height: 0.87;
+        letter-spacing: -0.01em;
+        margin: 0;
+      }
+      .ghost {
+        -webkit-text-stroke: 1.5px rgba(242, 240, 235, 0.22);
+        color: transparent;
+        padding-left: clamp(2rem, 5vw, 6rem);
+      }
+      .desc {
+        margin-top: 2rem;
+        font-size: 0.95rem;
+        line-height: 1.8;
+        color: var(--dim);
+        max-width: 480px;
+      }
+      .back {
+        display: inline-block;
+        margin-top: 2.5rem;
+        padding: 0.85rem 2rem;
+        border: 1px solid rgba(242, 240, 235, 0.18);
+        color: var(--cream);
+        text-decoration: none;
+        font-size: 0.7rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        position: relative;
+        overflow: hidden;
+        transition: color 0.3s;
+      }
+      .back::before {
+        content: "";
+        position: absolute; inset: 0;
+        background: var(--cream);
+        transform: translateX(-101%);
+        transition: transform 0.3s;
+      }
+      .back:hover { color: var(--bg); }
+      .back:hover::before { transform: translateX(0); }
+      .back span { position: relative; z-index: 1; }
+      .bottom {
+        border-top: 1px solid var(--border);
+        padding-top: 1.5rem;
+        display: flex; justify-content: space-between;
+        font-size: 0.62rem;
+        letter-spacing: 0.08em;
+        color: rgba(242, 240, 235, 0.2);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="dotgrid"></div>
+    <main>
+      <div class="top">
+        <p class="eyebrow">Page not found · 404</p>
+        <h1>
+          LOST<br />
+          <span class="ghost">IN THE</span><br />
+          .VOID
+        </h1>
+        <p class="desc">
+          The page you're looking for doesn't exist — or never did. Take the way back home.
+        </p>
+        <a href="/" class="back"><span>← Back to portfolio</span></a>
+      </div>
+      <div class="bottom">
+        <span>© 2026 Imran Nogueira</span>
+        <span>imrannnn30.github.io</span>
+      </div>
+    </main>
+  </body>
+</html>
