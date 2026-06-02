@@ -6,30 +6,36 @@ import { useLang } from '../traduction'
 const projects = [
   {
     n: "01",
+    title: "JOB AGGREGATOR",
+    tags: ["NEXT.JS", "EXPRESS", "POSTGRESQL", "FASTAPI", "DOCKER"],
+    href: "https://github.com/imrannnn30/job-aggregator",
+  },
+  {
+    n: "02",
     title: "ALFRED",
     tags: ["PYTHON", "LLAMA 3", "TELEGRAM", "DISCORD"],
     href: "https://github.com/imrannnn30/chatbot-alfred_le_majordome",
   },
   {
-    n: "02",
+    n: "03",
     title: "NEXTBUY",
     tags: ["PYTHON", "SCIKIT-LEARN", "STREAMLIT", "ML"],
     href: "https://github.com/imrannnn30/nextbuy-ecommerce-ml",
   },
   {
-    n: "03",
+    n: "04",
     title: "NEXT LEVEL",
     tags: ["NEXT.JS", "TYPESCRIPT", "MONGODB", "TAILWIND"],
     href: "https://github.com/imrannnn30/socialmedia-nextlevel_mvp",
   },
   {
-    n: "04",
+    n: "05",
     title: "E-TODO",
     tags: ["REACT", "NODE.JS", "MYSQL", "JWT", "DOCKER"],
     href: "https://github.com/imrannnn30/etodo-fullstack",
   },
   {
-    n: "05",
+    n: "06",
     title: "JUICE SHOP CTF",
     tags: ["OWASP", "BURP SUITE", "PENTESTING"],
     href: "https://github.com/imrannnn30/cybersecurity-juice_shop",

@@ -13,26 +13,31 @@ const translations = {
     openRepo: "open repo",
     projectsInfo: {
       "01": {
+        category: "WEB · AI · FULLSTACK",
+        desc:
+          "End-of-year fullstack platform aggregating job offers — with a Python AI microservice scoring offers by semantic similarity.",
+      },
+      "02": {
         category: "AI · BOTS",
         desc:
           "Virtual concierge for a Parisian bistro. Answers customers 24/7 on Telegram and Discord.",
       },
-      "02": {
+      "03": {
         category: "DATA · MACHINE LEARNING",
         desc:
           "Analyses e-commerce behavior and predicts department performance, with built-in product recommendations.",
       },
-      "03": {
+      "04": {
         category: "PRODUCT · MOBILE",
         desc:
           "Mobile-first social network for gamers — from user research to shipped MVP.",
       },
-      "04": {
+      "05": {
         category: "WEB · FULLSTACK",
         desc:
           "Personal task manager with secure accounts, sleek interface and dark mode.",
       },
-      "05": {
+      "06": {
         category: "CYBERSECURITY",
         desc:
           "17 web security challenges solved, each with a documented attack methodology.",
@@ -128,26 +133,31 @@ const translations = {
     openRepo: "voir le repo",
     projectsInfo: {
       "01": {
+        category: "WEB · IA · FULLSTACK",
+        desc:
+          "Plateforme fullstack de fin d'année agrégeant des offres d'emploi — avec un microservice IA Python qui les classe par similarité sémantique.",
+      },
+      "02": {
         category: "IA · BOTS",
         desc:
           "Concierge virtuel pour un bistrot parisien. Répond aux clients 24h/24 sur Telegram et Discord.",
       },
-      "02": {
+      "03": {
         category: "DATA · MACHINE LEARNING",
         desc:
           "Analyse le comportement e-commerce et prédit la performance par département, avec moteur de recommandation produit intégré.",
       },
-      "03": {
+      "04": {
         category: "PRODUIT · MOBILE",
         desc:
           "Réseau social mobile-first pour gamers — de la recherche utilisateur au MVP livré.",
       },
-      "04": {
+      "05": {
         category: "WEB · FULLSTACK",
         desc:
           "Gestionnaire de tâches personnel avec comptes sécurisés, interface soignée et mode sombre.",
       },
-      "05": {
+      "06": {
         category: "CYBERSÉCURITÉ",
         desc:
           "17 challenges de sécurité web résolus, chacun avec une méthodologie d'attaque documentée.",
