@@ -8,37 +8,37 @@ const projects = [
     n: "01",
     title: "JOB AGGREGATOR",
     tags: ["NEXT.JS", "EXPRESS", "POSTGRESQL", "FASTAPI", "DOCKER"],
-    href: "https://github.com/imrannnn30/job-aggregator",
+    href: "https://github.com/imran-nogueira/job-aggregator",
   },
   {
     n: "02",
     title: "ALFRED",
     tags: ["PYTHON", "LLAMA 3", "TELEGRAM", "DISCORD"],
-    href: "https://github.com/imrannnn30/chatbot-alfred_le_majordome",
+    href: "https://github.com/imran-nogueira/chatbot-alfred_le_majordome",
   },
   {
     n: "03",
     title: "NEXTBUY",
     tags: ["PYTHON", "SCIKIT-LEARN", "STREAMLIT", "ML"],
-    href: "https://github.com/imrannnn30/nextbuy-ecommerce-ml",
+    href: "https://github.com/imran-nogueira/nextbuy-ecommerce-ml",
   },
   {
     n: "04",
     title: "NEXT LEVEL",
     tags: ["NEXT.JS", "TYPESCRIPT", "MONGODB", "TAILWIND"],
-    href: "https://github.com/imrannnn30/socialmedia-nextlevel_mvp",
+    href: "https://github.com/imran-nogueira/socialmedia-nextlevel_mvp",
   },
   {
     n: "05",
     title: "E-TODO",
     tags: ["REACT", "NODE.JS", "MYSQL", "JWT", "DOCKER"],
-    href: "https://github.com/imrannnn30/etodo-fullstack",
+    href: "https://github.com/imran-nogueira/etodo-fullstack",
   },
   {
     n: "06",
     title: "JUICE SHOP CTF",
     tags: ["OWASP", "BURP SUITE", "PENTESTING"],
-    href: "https://github.com/imrannnn30/cybersecurity-juice_shop",
+    href: "https://github.com/imran-nogueira/cybersecurity-juice_shop",
   },
 ]
 

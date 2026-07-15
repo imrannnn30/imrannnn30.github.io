@@ -209,7 +209,7 @@ export default function Contact() {
       <div className="rv d2 mt-20 flex flex-wrap items-end justify-between gap-6 border-t border-border pt-8">
         <div className="flex gap-10">
           {[
-            { name: "GitHub", href: "https://github.com/imrannnn30" },
+            { name: "GitHub", href: "https://github.com/imran-nogueira" },
             {
               name: "LinkedIn",
               href: "https://www.linkedin.com/in/imran-nogueira",
