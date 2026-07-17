@@ -1,16 +1,53 @@
-# React + Vite
+# Portfolio — Imran Nogueira
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Portfolio personnel d'Imran Nogueira, étudiant Epitech Bachelor à Mulhouse (dev web + IA).
+Single-page en React, animée, bilingue FR/EN, déployée automatiquement sur GitHub Pages.
 
-Currently, two official plugins are available:
+**En ligne :** https://imran-nogueira.github.io
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Stack
 
-## React Compiler
+- **React 19** + **Vite 8**
+- **Tailwind CSS 4** (via `@tailwindcss/vite`)
+- **ESLint 9**
+- Déploiement : **GitHub Actions → GitHub Pages**
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Fonctionnalités
 
-## Expanding the ESLint configuration
+- Bilingue **FR / EN** (contenu centralisé dans `src/traduction.jsx`)
+- Curseur personnalisé et barre de progression de scroll
+- Sections : Hero, About, Skills, Projects, Beyond School, Contact
+- SEO / Open Graph configurés (`index.html`, `public/sitemap.xml`, `robots.txt`, `og-image.png`)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Développement
+
+```bash
+npm install      # installe les dépendances
+npm run dev      # serveur local (http://localhost:5173)
+npm run build    # build de production dans dist/
+npm run preview  # prévisualise le build
+npm run lint     # lint du projet
+```
+
+## Structure
+
+```
+src/
+├── App.jsx            # assemble les sections
+├── main.jsx           # point d'entrée React
+├── traduction.jsx     # textes FR/EN
+├── index.css          # styles globaux (Tailwind)
+└── components/        # Hero, About, Skills, Projects, Contact, Nav, Footer...
+public/                # CV, favicon, og-image, sitemap, robots
+```
+
+## Déploiement
+
+Chaque `push` sur `main` déclenche le workflow `.github/workflows` : build Vite puis
+publication sur GitHub Pages. Aucune action manuelle nécessaire.
+
+## Contact
+
+- **Portfolio :** https://imran-nogueira.github.io
+- **GitHub :** https://github.com/imran-nogueira
+- **Email :** imran.nogueira@gmail.com
